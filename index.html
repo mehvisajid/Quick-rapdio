@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizRapido — Quiz de Velocidade e Conhecimentos Gerais</title>
+    <meta
+      name="description"
+      content="Jogue QuizRapido em português: responda a perguntas rápidas de Conhecimentos Gerais, Geografia, Ciência e História em 45 segundos com pontuação em tempo real."
+    />
+    <meta property="og:title" content="QuizRapido — Quiz de Velocidade e Conhecimentos Gerais" />
+    <meta
+      property="og:description"
+      content="Teste a sua rapidez e os seus conhecimentos em 45 segundos. Escolha uma categoria e comece a jogar imediatamente."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="inicio">
+    <a class="skip-link" href="#quiz-palco">Saltar para o quiz</a>
+
+    <!-- Cabeçalho: Contrato de 3 Zonas -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand-wordmark" data-nav="inicio">QuizRapido</a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#inicio" class="nav-link" data-nav="inicio">Início</a>
+          <a href="#categorias" class="nav-link" data-nav="categorias">Categorias</a>
+          <a href="#como-funciona" class="nav-link" data-nav="como-funciona">Como Funciona</a>
+          <a href="#sobre" class="nav-link" data-modal-open="sobre">Sobre</a>
+        </nav>
+
+        <div class="header-action">
+          <button type="button" id="header-start-btn" class="btn btn-amber btn-sm">
+            Jogar Agora
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Secção Principal do Quiz -->
+      <section id="quiz-palco" class="hero-stage" aria-label="Área principal do quiz">
+        <div class="container stage-container">
+          <div class="intro-header">
+            <h1 class="page-title">Teste a sua rapidez em 45 segundos</h1>
+            <p class="page-subtitle">
+              Escolha um tema, responda antes que o relógio chegue a zero e acompanhe a sua precisão em tempo real.
+            </p>
+          </div>
+
+          <!-- Cartão Principal do Quiz (Teal Profundo / Sálvia) -->
+          <div class="quiz-card" id="quiz-card" role="region" aria-live="polite">
+            <!-- VISTA 1: Ecrã Inicial / Seleção -->
+            <div id="view-home" class="quiz-view is-active">
+              <div class="card-topbar">
+                <div class="card-kicker">
+                  <span>Teste de Velocidade</span>
+                  <span aria-hidden="true">·</span>
+                  <span>45 Segundos</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="home-best-score">Recorde: 0 pts</span>
+                </div>
+                <button
+                  type="button"
+                  id="sound-toggle-btn"
+                  class="sound-toggle"
+                  aria-pressed="true"
+                  aria-label="Ativar ou desativar sons do jogo"
+                >
+                  <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                  <svg class="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                  <span id="sound-toggle-label">Som ligado</span>
+                </button>
+              </div>
+
+              <div class="home-body">
+                <h2 class="card-heading">Pronto para o desafio?</h2>
+                <p class="card-lead">
+                  Selecione uma categoria abaixo ou jogue no modo misto com perguntas rápidas de escolha múltipla.
+                </p>
+
+                <div class="category-selector-wrap">
+                  <span class="selector-label" id="category-group-label">Escolha a categoria</span>
+                  <div
+                    class="category-selector"
+                    role="radiogroup"
+                    aria-labelledby="category-group-label"
+                    id="category-selector"
+                  >
+                    <button type="button" class="cat-btn is-selected" data-category="todas" role="radio" aria-checked="true">
+                      Todas as Categorias
+                    </button>
+                    <button type="button" class="cat-btn" data-category="Conhecimentos Gerais" role="radio" aria-checked="false">
+                      Conhecimentos Gerais
+                    </button>
+                    <button type="button" class="cat-btn" data-category="Geografia" role="radio" aria-checked="false">
+                      Geografia
+                    </button>
+                    <button type="button" class="cat-btn" data-category="Ciência" role="radio" aria-checked="false">
+                      Ciência
+                    </button>
+                    <button type="button" class="cat-btn" data-category="História" role="radio" aria-checked="false">
+                      História
+                    </button>
+                  </div>
+                </div>
+
+                <div class="home-rules">
+                  <div class="rule-item">
+                    <span class="rule-value">0:45</span>
+                    <span class="rule-desc">Segundos por ronda</span>
+                  </div>
+                  <div class="rule-divider" aria-hidden="true"></div>
+                  <div class="rule-item">
+                    <span class="rule-value">+10 pts</span>
+                    <span class="rule-desc">Por resposta certa</span>
+                  </div>
+                  <div class="rule-divider" aria-hidden="true"></div>
+                  <div class="rule-item">
+                    <span class="rule-value">+5 pts</span>
+                    <span class="rule-desc">Bónus de sequência</span>
+                  </div>
+                </div>
+
+                <div class="card-actions">
+                  <button type="button" id="start-quiz-btn" class="btn btn-amber btn-lg">
+                    Começar Quiz
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VISTA 2: Jogo Ativo -->
+            <div id="view-playing" class="quiz-view" hidden>
+              <div class="hud-row">
+                <div class="hud-meta">
+                  <span id="hud-category" class="hud-category">Conhecimentos Gerais</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="hud-question-count" class="tabular-nums">Pergunta 1</span>
+                </div>
+
+                <div class="hud-metrics">
+                  <div class="hud-score tabular-nums">
+                    <span class="hud-label">Pontos:</span>
+                    <strong id="hud-score-value">0</strong>
+                  </div>
+                  <span class="hud-sep" aria-hidden="true">·</span>
+                  <div class="hud-streak tabular-nums">
+                    <span class="hud-label">Sequência:</span>
+                    <strong id="hud-streak-value">0x</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Temporizador e Barra de Progresso -->
+              <div class="timer-block">
+                <div class="timer-header">
+                  <div class="timer-display" id="timer-display">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="timer-text" class="timer-text tabular-nums">0:45 Segundos</span>
+                    <span id="timer-warning-label" class="timer-warning-label" hidden>Últimos segundos</span>
+                  </div>
+                  <span id="accuracy-live" class="accuracy-live tabular-nums">0 certas</span>
+                </div>
+
+                <div
+                  class="progress-track"
+                  role="progressbar"
+                  aria-label="Tempo restante do quiz"
+                  aria-valuemin="0"
+                  aria-valuemax="45"
+                  aria-valuenow="45"
+                  id="timer-progressbar"
+                >
+                  <div class="progress-fill" id="timer-progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- Pergunta -->
+              <h2 id="question-text" class="question-heading">A carregar pergunta...</h2>
+
+              <!-- Opções de Resposta -->
+              <div id="options-list" class="options-grid" role="group" aria-label="Opções de resposta"></div>
+
+              <!-- Feedback e Botão Próxima Pergunta -->
+              <div id="feedback-bar" class="feedback-bar" hidden>
+                <div class="feedback-message-wrap">
+                  <p id="feedback-status" class="feedback-status"></p>
+                  <p id="feedback-explanation" class="feedback-explanation"></p>
+                </div>
+                <button type="button" id="next-question-btn" class="btn btn-amber">
+                  Próxima Pergunta
+                </button>
+              </div>
+            </div>
+
+            <!-- VISTA 3: Resumo Final -->
+            <div id="view-summary" class="quiz-view" hidden>
+              <div class="card-topbar">
+                <div class="card-kicker">
+                  <span id="summary-category-label">Todas as Categorias</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="summary-end-reason">Tempo esgotado</span>
+                </div>
+                <span id="summary-record-note" class="record-note" hidden>Novo recorde pessoal</span>
+              </div>
+
+              <div class="summary-header">
+                <h2 id="summary-title" class="card-heading">Ronda concluída</h2>
+                <p id="summary-subtitle" class="card-lead">
+                  Veja o seu desempenho neste teste de velocidade.
+                </p>
+              </div>
+
+              <div class="summary-stats">
+                <div class="stat-block">
+                  <span class="stat-label">Pontuação Final</span>
+                  <span id="summary-score" class="stat-value tabular-nums">0 pts</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-label">Precisão</span>
+                  <span id="summary-accuracy" class="stat-value tabular-nums">0%</span>
+                  <span id="summary-correct-ratio" class="stat-sub tabular-nums">0 de 0 certas</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-label">Tempo Utilizado</span>
+                  <span id="summary-time" class="stat-value tabular-nums">0:45</span>
+                </div>
+                <div class="stat-block">
+                  <span class="stat-label">Melhor Sequência</span>
+                  <span id="summary-streak" class="stat-value tabular-nums">0x</span>
+                </div>
+              </div>
+
+              <div class="summary-review-section" id="summary-review-section" hidden>
+                <h3 class="review-heading">Revisão rápida das perguntas</h3>
+                <ul id="summary-review-list" class="review-list"></ul>
+              </div>
+
+              <div class="card-actions summary-actions">
+                <button type="button" id="play-again-btn" class="btn btn-amber btn-lg">
+                  Jogar Novamente
+                </button>
+                <button type="button" id="change-category-btn" class="btn btn-ghost-light">
+                  Mudar Categoria
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secção de Categorias -->
+      <section id="categorias" class="section-block" aria-labelledby="categorias-titulo">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="categorias-titulo" class="section-title">Categorias disponíveis</h2>
+            <p class="section-desc">
+              Clique em qualquer tema para iniciar imediatamente uma ronda cronometrada de 45 segundos.
+            </p>
+          </div>
+
+          <div class="categories-grid">
+            <button type="button" class="topic-card" data-quick-category="Conhecimentos Gerais">
+              <div class="topic-meta">01 · 16 perguntas</div>
+              <h3 class="topic-title">Conhecimentos Gerais</h3>
+              <p class="topic-copy">Cultura, língua portuguesa, invenções do dia a dia e curiosidades essenciais.</p>
+              <span class="topic-cta">Jogar este tema &rarr;</span>
+            </button>
+
+            <button type="button" class="topic-card" data-quick-category="Geografia">
+              <div class="topic-meta">02 · 16 perguntas</div>
+              <h3 class="topic-title">Geografia</h3>
+              <p class="topic-copy">Capitais, rios, oceanos, cordilheiras e países de todo o mundo.</p>
+              <span class="topic-cta">Jogar este tema &rarr;</span>
+            </button>
+
+            <button type="button" class="topic-card" data-quick-category="Ciência">
+              <div class="topic-meta">03 · 16 perguntas</div>
+              <h3 class="topic-title">Ciência</h3>
+              <p class="topic-copy">Corpo humano, astronomia, elementos químicos, física e natureza.</p>
+              <span class="topic-cta">Jogar este tema &rarr;</span>
+            </button>
+
+            <button type="button" class="topic-card" data-quick-category="História">
+              <div class="topic-meta">04 · 16 perguntas</div>
+              <h3 class="topic-title">História</h3>
+              <p class="topic-copy">Grandes civilizações, descobrimentos, marcos mundiais e acontecimentos históricos.</p>
+              <span class="topic-cta">Jogar este tema &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secção Como Funciona -->
+      <section id="como-funciona" class="section-block section-alt" aria-labelledby="como-funciona-titulo">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="como-funciona-titulo" class="section-title">Como funciona o QuizRapido</h2>
+            <p class="section-desc">
+              Desenhado para sessões rápidas sem distrações, com leitura confortável e resposta imediata.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-item">
+              <div class="step-num">01</div>
+              <h3 class="step-title">Escolha o tema ou modo misto</h3>
+              <p class="step-copy">
+                Comece com todas as categorias misturadas ou foque-se apenas em Geografia, Ciência, História ou Conhecimentos Gerais.
+              </p>
+            </article>
+
+            <article class="step-item">
+              <div class="step-num">02</div>
+              <h3 class="step-title">Responda em 45 segundos</h3>
+              <p class="step-copy">
+                Cada ronda dura 45 segundos. Também pode usar as teclas 1 a 4 do teclado para responder ainda mais depressa e Enter para avançar.
+              </p>
+            </article>
+
+            <article class="step-item">
+              <div class="step-num">03</div>
+              <h3 class="step-title">Some bónus de sequência</h3>
+              <p class="step-copy">
+                Cada resposta certa vale 10 pontos. A partir da segunda resposta seguida correta, ganha um bónus extra de 5 pontos por pergunta.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé Limpo -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-name">QuizRapido</span>
+          <span aria-hidden="true">·</span>
+          <span class="footer-copy">&copy; 2026 QuizRapido. Todos os direitos reservados.</span>
+        </div>
+
+        <nav class="footer-nav" aria-label="Links institucionais">
+          <a href="#inicio" class="footer-link" data-nav="inicio">Início</a>
+          <a href="#sobre" class="footer-link" data-modal-open="sobre">Sobre</a>
+          <a href="#privacidade" class="footer-link" data-modal-open="privacidade">Privacidade</a>
+          <a href="#contacto" class="footer-link" data-modal-open="contacto">Contacto</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Modal Informativo (Sobre / Privacidade / Contacto) -->
+    <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">Sobre o QuizRapido</h2>
+          <button type="button" id="modal-close-btn" class="modal-close" aria-label="Fechar janela">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="audio.js"></script>
+    <script src="quiz.js"></script>
+    <script src=""></script>
+  </body>
+</html>
