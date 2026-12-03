@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo de Bandeiras dos Países: Desafie Sua Memória</title>
+  <meta name="description" content="Veja perguntas sobre bandeiras dos países de várias regiões do mundo, tente adivinhar antes de abrir e confira o gabarito completo.">
+  <link rel="canonical" href="https://quickrapido.vercel.app/jogo-de-bandeiras-dos-paises.html">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f5f7;
+      color: #1f2937;
+      line-height: 1.75;
+      padding: 28px 16px;
+    }
+
+    .page-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 36px 32px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #111827;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: #111827;
+      margin-top: 28px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #374151;
+    }
+
+    .question-box {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .answer-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .answer-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .answer-text {
+      display: none;
+      margin-top: 10px;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .answer-list {
+      padding-left: 22px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      color: #374151;
+    }
+
+    .answer-list li {
+      margin-bottom: 6px;
+    }
+
+    .home-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .home-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-card">
+    <h1>Jogo de Bandeiras dos Países</h1>
+
+    <p>Se você gosta de geografia ou só quer passar o tempo testando o que lembra sobre as cores e símbolos das nações, este jogo de bandeiras dos países traz perguntas diretas e outras um pouco mais curiosas.</p>
+
+    <h2>Bandeiras mais conhecidas</h2>
+
+    <div class="question-box">
+      <div class="question-title">1. Qual país tem uma bandeira verde, branca e vermelha na horizontal com um brasão ao centro e é vizinho dos Estados Unidos ao sul?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">México.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">2. Qual país asiático tem uma bandeira branca com um círculo vermelho simples no meio?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Japão.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">3. Qual país sul-americano tem fundo verde, losango amarelo, esfera azul estrelada e faixa branca no meio?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Brasil.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">4. Qual país europeu tem bandeira vermelha com uma cruz branca centralizada que encosta nas quatro bordas?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Suíça.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">5. Qual país tem uma folha vermelha no centro branco entre duas faixas vermelhas verticais?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Canadá.</div>
+    </div>
+
+    <h2>Desafios um pouco mais puxados</h2>
+
+    <div class="question-box">
+      <div class="question-title">6. Qual país nórdico usa fundo azul com uma cruz amarela deslocada para o lado esquerdo?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Suécia.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">7. Qual país tem três faixas horizontais pretas, vermelhas e douradas?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Alemanha.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">8. Qual país tem três faixas verticais verde, branca e vermelha, com o verde do lado esquerdo?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Itália.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">9. Qual país tem fundo vermelho com uma estrela amarela grande perto do canto superior esquerdo?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Vietnã.</div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-title">10. Qual país da Oceania tem fundo azul, cinco estrelas brancas que lembram o Cruzeiro do Sul e duas faixas brancas horizontais?</div>
+      <button class="answer-btn" onclick="toggleAnswer(this)">Ver resposta</button>
+      <div class="answer-text">Nova Zelândia.</div>
+    </div>
+
+    <h2>Gabarito completo</h2>
+    <p>Confira abaixo todas as respostas reunidas em ordem:</p>
+    <ol class="answer-list">
+      <li>México</li>
+      <li>Japão</li>
+      <li>Brasil</li>
+      <li>Suíça</li>
+      <li>Canadá</li>
+      <li>Suécia</li>
+      <li>Alemanha</li>
+      <li>Itália</li>
+      <li>Vietnã</li>
+      <li>Nova Zelândia</li>
+    </ol>
+
+    <p>Quer testar sua velocidade em outro modo? <a href="/" class="home-link">Voltar ao QuizRápido</a> para jogar agora.</p>
+  </main>
+
+  <script>
+    function toggleAnswer(button) {
+      const answer = button.nextElementSibling;
+      if (answer.style.display === "block") {
+        answer.style.display = "none";
+        button.textContent = "Ver resposta";
+      } else {
+        answer.style.display = "block";
+        button.textContent = "Ocultar resposta";
+      }
+    }
+  </script>
+</body>
+</html>
