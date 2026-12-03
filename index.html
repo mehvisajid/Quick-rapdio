@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuizRapido — Quiz Rápido de 45s em Português</title>
-  <meta name="description" content="Teste sua rapidez em 45 segundos no QuizRapido. Responda perguntas rápidas, escolha categorias e veja sua pontuação na hora." />
-  <meta name="google-site-verification" content="p5PhSz5p4p5GyfsfndMMpU6yBsAm2RUTBLTwTO4lTxI" />
+    <title>QuizRapido — Quiz Rápido de 45s em Português</title>
+    <meta name="description" content="Teste sua rapidez em 45 segundos no QuizRapido. Responda perguntas rápidas, escolha categorias e veja sua pontuação na hora." />
+    <meta name="google-site-verification" content="p5PhSz5p4p5GyfsfndMMpU6yBsAm2RUTBLTwTO4lTxI" />
     <meta property="og:title" content="QuizRapido — Quiz Rápido de 45s em Português" />
-  <meta property="og:description" content="Teste sua rapidez em 45 segundos no QuizRapido. Responda perguntas rápidas, escolha categorias e veja sua pontuação na hora." />
+    <meta property="og:description" content="Teste sua rapidez em 45 segundos no QuizRapido. Responda perguntas rápidas, escolha categorias e veja sua pontuação na hora." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://quickrapido.vercel.app/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,8 +30,8 @@
         <nav class="main-nav" aria-label="Navegação principal">
           <a href="#inicio" class="nav-link" data-nav="inicio">Início</a>
           <a href="#categorias" class="nav-link" data-nav="categorias">Categorias</a>
-          <a href="#como-funciona" class="nav-link" data-nav="como-funciona">Como Funciona</a>
-          <a href="#sobre" class="nav-link" data-modal-open="sobre">Sobre</a>
+          <a href="#mais-quizzes" class="nav-link">Mais Quizzes</a>
+          <a href="/sobre.html" class="nav-link">Sobre</a>
         </nav>
 
         <div class="header-action">
@@ -307,8 +308,43 @@
         </div>
       </section>
 
+      <!-- Secção Mais Quizzes e Desafios (Links Internos) -->
+      <section id="mais-quizzes" class="section-block section-alt" aria-labelledby="mais-quizzes-titulo">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="mais-quizzes-titulo" class="section-title">Mais quizzes e desafios</h2>
+            <p class="section-desc">
+              Explore outras páginas de perguntas, bandeiras e desafios para testar os seus conhecimentos sem pressa.
+            </p>
+          </div>
+
+          <div class="categories-grid">
+            <a href="/perguntas-dificeis-com-respostas-para-quiz.html" class="topic-card" style="text-decoration: none; display: block;">
+              <div class="topic-meta">Desafio · Quiz</div>
+              <h3 class="topic-title">Perguntas Difíceis com Respostas para Quiz</h3>
+              <p class="topic-copy">Questões desafiadoras de conhecimentos gerais com respostas explicadas para testar a memória.</p>
+              <span class="topic-cta">Abrir desafio &rarr;</span>
+            </a>
+
+            <a href="/jogo-de-adivinhar-bandeiras.html" class="topic-card" style="text-decoration: none; display: block;">
+              <div class="topic-meta">Geografia · Bandeiras</div>
+              <h3 class="topic-title">Jogo de Adivinhar Bandeiras</h3>
+              <p class="topic-copy">Descubra a que país pertence cada bandeira pelas suas cores, formas e símbolos.</p>
+              <span class="topic-cta">Jogar agora &rarr;</span>
+            </a>
+
+            <a href="/jogo-de-bandeiras-dos-paises.html" class="topic-card" style="text-decoration: none; display: block;">
+              <div class="topic-meta">Mundo · Curiosidades</div>
+              <h3 class="topic-title">Jogo de Bandeiras dos Países</h3>
+              <p class="topic-copy">Teste o que lembra sobre as bandeiras mais conhecidas e curiosas de diferentes continentes.</p>
+              <span class="topic-cta">Explorar quiz &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- Secção Como Funciona -->
-      <section id="como-funciona" class="section-block section-alt" aria-labelledby="como-funciona-titulo">
+      <section id="como-funciona" class="section-block" aria-labelledby="como-funciona-titulo">
         <div class="container">
           <div class="section-head">
             <h2 id="como-funciona-titulo" class="section-title">Como funciona o QuizRapido</h2>
@@ -356,15 +392,15 @@
         </div>
 
         <nav class="footer-nav" aria-label="Links institucionais">
-          <a href="#inicio" class="footer-link" data-nav="inicio">Início</a>
-          <a href="#sobre" class="footer-link" data-modal-open="sobre">Sobre</a>
-          <a href="#privacidade" class="footer-link" data-modal-open="privacidade">Privacidade</a>
-          <a href="#contacto" class="footer-link" data-modal-open="contacto">Contacto</a>
+          <a href="/" class="footer-link">Início</a>
+          <a href="/sobre.html" class="footer-link">Sobre</a>
+          <a href="/privacidade.html" class="footer-link">Política de Privacidade</a>
+          <a href="/contato.html" class="footer-link">Contato</a>
         </nav>
       </div>
     </footer>
 
-    <!-- Modal Informativo (Sobre / Privacidade / Contacto) -->
+    <!-- Modal Informativo -->
     <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
       <div class="modal-panel">
         <div class="modal-header">
@@ -384,14 +420,3 @@
     <script type="module" src="script.js"></script>
     <script src="audio.js"></script>
     <script src="quiz.js"></script>
-    <script src=""></script>
-    <script src=""></script>
-
-  <footer style="text-align: center; padding: 20px; margin-top: 20px; font-size: 14px;">
-    <a href="/privacidade.html">Política de Privacidade</a> |
-    <a href="/contato.html">Contato</a>
-  </footer>
-</body>
-</html>
-  </body>
-</html>
